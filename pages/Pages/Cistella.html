@@ -2,51 +2,187 @@
 <html lang="ca">
 
 <head>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="CSS/style.css">
+    <title>La meva cistella</title>
 
+    <link rel="stylesheet" href="../../css/Style.css">
+    <link rel="stylesheet" href="../CSS/Style.css">
 
-    </head>
+    <style>
+        .layout-cistella {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .grid-productes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .targeta-producte {
+            min-width: 0;
+        }
+
+        .targeta-producte .contenidor-imatge {
+            height: 150px;
+        }
+
+        .targeta-producte h3 {
+            min-height: 42px;
+        }
+
+        .resum-comanda {
+            position: sticky;
+            top: 20px;
+        }
+
+        .boto-finalitzar {
+            display: block;
+            background-color: #ff5a00;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .boto-finalitzar:hover {
+            background-color: #d94d00;
+        }
+
+        .boto-continuar {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #ff5a00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 950px) {
+            .layout-cistella {
+                grid-template-columns: 1fr;
+            }
+
+            .resum-comanda {
+                position: static;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .grid-productes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
 
 <body>
 
-     <ul>
-        <li><a href="index.html">Inici</a></li>
-        <li><a href="Cistella.html">Cistella</a></li>
-        <li><a href="processadors.html">Processadors</a></li>
-        <li><a href="contacta.html">Contacta</a></li>
-    </ul>
-
-     </nav>
-    </header>
+    <nav>
+        <ul>
+            <li><a href="../../index.html">Inici</a></li>
+            <li><a href="Cistella.html">Cistella</a></li>
+            <li><a href="contacta.html">Contacta</a></li>
+            <li><a href="processadors.html">Processadors</a></li>
+        </ul>
+    </nav>
 
     <main class="contenidor">
+
         <div class="capcalera-pagina">
-            <h1>Contacta amb nosaltres</h1>
-            <p>Tens dubtes sobre la compatibilitat dels components? Escriu-nos.</p>
+            <h1>La meva cistella</h1>
+            <p>Revisa els teus productes abans de finalitzar la compra.</p>
         </div>
 
-        <section class="targeta-contacte">
-            <form action="#" method="post">
-                <div class="camp-formulari">
-                    <label for="nom">Nom complet</label>
-                    <input type="text" id="nom" name="nom" placeholder="El teu nom" required>
+        <section class="layout-cistella">
+
+            <div class="grid-productes">
+
+                <!-- AMD Ryzen 5 7600X -->
+                <article class="targeta-producte">
+
+                    <div class="contenidor-imatge">
+                        <!-- Imatge del processador -->
+                    </div>
+
+                    <span class="marca">AMD</span>
+
+                    <h3>Ryzen 5 7600X · 6 nuclis</h3>
+
+                    <p class="preu">215 €</p>
+
+                </article>
+
+                <!-- Intel Core i7-14700K -->
+                <article class="targeta-producte">
+
+                    <div class="contenidor-imatge">
+                        <!-- Imatge del processador -->
+                    </div>
+
+                    <span class="marca">Intel</span>
+
+                    <h3>Core i7-14700K · 20 nuclis</h3>
+
+                    <p class="preu">419 €</p>
+
+                </article>
+
+                <!-- AMD Ryzen 9 9950X -->
+                <article class="targeta-producte">
+
+                    <div class="contenidor-imatge">
+                        <!-- Imatge del processador -->
+                    </div>
+
+                    <span class="marca">AMD</span>
+
+                    <h3>Ryzen 9 9950X · 16 nuclis</h3>
+
+                    <p class="preu">649 €</p>
+
+                </article>
+
+            </div>
+
+            <!-- Resum de la comanda -->
+            <aside class="resum-comanda">
+
+                <h2>Resum de la comanda</h2>
+
+                <div class="linia-resum">
+                    <span>Subtotal</span>
+                    <span>1.283 €</span>
                 </div>
 
-                <div class="camp-formulari">
-                    <label for="correu">Correu electrònic</label>
-                    <input type="email" id="correu" name="correu" placeholder="exemple@correu.cat" required>
+                <div class="linia-resum">
+                    <span>Enviament</span>
+                    <span>Gratis</span>
                 </div>
 
-                <div class="camp-formulari">
-                    <label for="missatge">Missatge</label>
-                    <textarea id="missatge" name="missatge" rows="5" placeholder="Explica'ns què necessites..." required></textarea>
+                <div class="linia-resum total">
+                    <span>Total</span>
+                    <span>1.283 €</span>
                 </div>
 
-                <button type="submit" class="boto-taronja">Enviar missatge</button>
-            </form>
+                <a href="#" class="boto-finalitzar">
+                    Finalitzar compra
+                </a>
+
+                <a href="processadors.html" class="boto-continuar">
+                    Continuar comprando
+                </a>
+
+            </aside>
+
         </section>
+
     </main>
 
     <footer>
@@ -54,3 +190,4 @@
     </footer>
 
 </body>
+</html>
